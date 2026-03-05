@@ -1,0 +1,31 @@
+from datetime import date
+
+def tazminat_hesapla(baslangic_tarihi, bitis_tarihi, brut_maas, ek_odemeler=0):
+    """
+    Halit Dağıstanlı - Kıdem Tazminatı Hesaplama Modülü (2026)
+    """
+    # 2026 yılı için tahmini kıdem tazminatı tavanı (Değişkenlik gösterebilir)
+    KIDEM_TAVANI = 60000.00 
+    
+    # Toplam brüt ücret (Giydirilmiş ücret)
+    toplam_brut = brut_maas + ek_odemeler
+    
+    # Eğer maaş tavandan yüksekse, tavan baz alınır
+    hesaba_esas_maas = min(toplam_brut, KIDEM_TAVANI)
+    
+    # Çalışılan gün sayısını hesapla
+    fark = bitis_tarihi - baslangic_tarihi
+    toplam_gun = fark.days
+    
+    # Yıl bazında tazminat (Her tam yıl için 30 günlük brüt maaş)
+    toplam_tazminat = (hesaba_esas_maas / 365.25) * toplam_gun
+    
+    # Sadece damga vergisi kesilir (Binde 7.59)
+    damga_vergisi = toplam_tazminat * 0.00759
+    net_tazminat = toplam_tazminat - damga_vergisi
+    
+    return round(net_tazminat, 2)
+
+# Örnek Test Verileri (5 Mart 2026 itibarıyla)
+ise_giris = date(2020, 1, 15)
+isten_ayrilis = date(
